@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VoltWay budget game</title>
+    <meta
+      name="description"
+      content="An interactive GRC course project: a security budget game, 3 animated attack stories, a 72-hour breach challenge and an ISO 27001 risk register, in English and Arabic."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"><img class="scene" src="assets/scene.svg" alt="" /></div>
+
+    <header class="w">
+      <nav class="g" aria-label="Sections">
+        <a href="#home" dir="ltr">VoltWay</a><a href="#home">Budget</a><a href="#stories">Stories</a
+        ><a href="#breach">Breach</a><a href="#project">Details</a>
+      </nav>
+      <button class="g" id="lang" type="button" lang="ar">عربي</button>
+    </header>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffaf3"></stop>
+          <stop offset=".42" stop-color="#cfc9c2"></stop>
+          <stop offset=".6" stop-color="#77706b"></stop>
+          <stop offset=".8" stop-color="#3a2f2a"></stop>
+          <stop offset="1" stop-color="#a65f36"></stop>
+        </linearGradient>
+        <linearGradient id="gs" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4f7f7b"></stop>
+          <stop offset=".4" stop-color="#101a1b"></stop>
+          <stop offset="1" stop-color="#0a1011"></stop>
+        </linearGradient>
+        <linearGradient id="ps" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff3e4"></stop>
+          <stop offset="1" stop-color="#b58d70"></stop>
+        </linearGradient>
+        <linearGradient id="bm" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff1cf" stop-opacity=".6"></stop>
+          <stop offset="1" stop-color="#fff1cf" stop-opacity="0"></stop>
+        </linearGradient>
+        <radialGradient id="hl">
+          <stop offset="0" stop-color="#ffb877" stop-opacity=".8"></stop>
+          <stop offset="1" stop-color="#ffb877" stop-opacity="0"></stop>
+        </radialGradient>
+        <g id="rim">
+          <circle r="47" fill="#0a0d0d"></circle>
+          <circle r="36" fill="#1b2021"></circle>
+          <circle r="36" fill="none" stroke="#e9e2da" stroke-width="3"></circle>
+        </g>
+      </defs>
+    </svg>
+    <main>
+      <section id="v-home" class="v">
+        <div class="rain" aria-hidden="true">
+          <div><i></i><i></i></div>
+        </div>
+        <div class="hero">
+          <div class="g say">
+            <h1 tabindex="-1">You have 1 million EGP. Protect the company.</h1>
+            <p>
+              VoltWay runs charging stations for electric cars. Next year it faces 9 problems that could cost
+              it 17 million EGP.
+            </p>
+            <p>
+              You can’t afford every fix. Choose, run the year, see what you lost, and try again until you
+              reach the lowest loss.
+            </p>
+            <div class="row">
+              <button class="b p" id="gp">Play</button><a class="b" href="#stories">Watch 3 attacks</a>
+            </div>
+          </div>
+          <svg
+            class="car-s"
+            viewBox="0 0 900 350"
+            role="img"
+            aria-label="A sleek electric car pulling up to a charging station in the rain"
+          >
+            <ellipse cx="350" cy="312" rx="340" ry="13" fill="#000" opacity=".5"></ellipse>
+            <ellipse cx="806" cy="310" rx="70" ry="9" fill="#000" opacity=".45"></ellipse>
+            <g id="sps"></g>
+            <circle class="lit" cx="806" cy="120" r="190" fill="url(#hl)"></circle>
+            <rect x="768" y="40" width="78" height="270" rx="20" fill="url(#ps)"></rect>
+            <rect x="778" y="58" width="50" height="92" rx="11" fill="#14211f"></rect>
+            <rect class="cell" x="784" y="64" width="38" height="80" rx="7" fill="#ff9a52"></rect>
+            <path d="M806 78L790 108H801L797 130L815 100H804Z" fill="#fff"></path>
+            <path
+              d="M780 168H826M780 182H808"
+              stroke="#94705a"
+              stroke-width="6"
+              stroke-linecap="round"
+            ></path>
+            <g class="car">
+              <g id="cr">
+                <path d="M640 212L900 250V300L640 236Z" fill="url(#bm)"></path>
+                <path d="M206 262H474L462 284H218Z" fill="#0c0f0f"></path>
+                <path
+                  d="M44 250C36 214 44 188 72 178C108 168 142 166 176 148C222 118 272 100 332 100C394 100 430 124 472 154C532 160 594 172 628 198C644 210 648 236 640 256L628 270H573A53 53 0 0 0 467 270H213A53 53 0 0 0 107 270H62C50 268 46 260 44 250Z"
+                  fill="url(#bd)"
+                ></path>
+                <path
+                  d="M198 152C238 124 282 112 332 112C382 112 414 130 450 157C372 163 270 162 198 152Z"
+                  fill="url(#gs)"
+                ></path>
+                <path d="M322 112L316 160" stroke="#cfc9c2" stroke-width="5"></path>
+                <path d="M232 138C262 122 292 116 312 115L286 157L214 153Z" fill="#fff" opacity=".13"></path>
+                <path
+                  d="M64 192C190 176 420 176 616 200"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="2.5"
+                  opacity=".75"
+                ></path>
+                <path
+                  d="M222 250C300 240 390 240 458 250"
+                  fill="none"
+                  stroke="#ffb877"
+                  stroke-width="2"
+                  opacity=".7"
+                ></path>
+                <path
+                  d="M318 162C322 200 322 232 314 262M452 160C462 190 458 214 452 226"
+                  fill="none"
+                  stroke="#1a1817"
+                  stroke-width="1.6"
+                  opacity=".7"
+                ></path>
+                <path
+                  d="M276 196H304M414 196H440"
+                  stroke="#fff"
+                  stroke-width="3.500"
+                  stroke-linecap="round"
+                ></path>
+                <path
+                  d="M590 190C612 194 628 202 638 216"
+                  fill="none"
+                  stroke="#fffbe9"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                ></path>
+                <path
+                  d="M44 206C48 194 58 186 76 183"
+                  fill="none"
+                  stroke="#ff3b24"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                ></path>
+                <circle cx="562" cy="192" r="9" fill="#0c0f0f"></circle>
+              </g>
+              <g id="whs"></g>
+            </g>
+            <path
+              class="cb"
+              pathLength="1"
+              d="M770 196C706 196 724 302 676 302C636 302 646 178 562 192"
+              fill="none"
+              stroke="#0a0d0d"
+              stroke-width="11"
+              stroke-linecap="round"
+            ></path>
+            <path
+              class="fl"
+              pathLength="1"
+              d="M770 196C706 196 724 302 676 302C636 302 646 178 562 192"
+              fill="none"
+              stroke="#ffb877"
+              stroke-width="5"
+              stroke-linecap="round"
+            ></path>
+            <circle class="lit" cx="562" cy="192" r="5" fill="#ff9a52"></circle>
+          </svg>
+        </div>
+
+        <div class="w" id="game">
+          <div class="g top">
+            <h2>Choose what to buy</h2>
+            <p>
+              Each card is a fix from the project plan, with its price and what you lose if the problem
+              happens without it.
+            </p>
+            <div class="row" id="lvl" role="group" aria-label="Budget"></div>
+          </div>
+          <div class="cards g" id="gc" style="padding: 18px"></div>
+          <div class="g pay">
+            <div>
+              <b id="gm" aria-live="polite"></b>
+              <div class="mt"><i id="gb"></i></div>
+            </div>
+            <button class="b p" id="go">Run the year</button>
+          </div>
+          <div class="g st" id="gr2" hidden tabindex="-1">
+            <h2 id="g1">The year is running...</h2>
+            <ol class="ev" id="ge"></ol>
+            <div id="gx" class="st" hidden>
+              <div>
+                <span>Total loss</span>
+                <div class="n tot" id="gt"></div>
+              </div>
+              <div class="strs" id="stars" role="img"></div>
+              <p id="gh"></p>
+              <div class="row">
+                <button class="b p" id="ga">Adjust and try again</button
+                ><button class="b" id="g0">Start over</button
+                ><button class="b" id="gw" hidden>Show the best answer</button>
+              </div>
+              <details class="hw">
+                <summary>Your decision as a letter to the board</summary>
+                <div class="mem" id="mem"></div>
+                <button class="b" id="mc" style="margin-top: 12px">Copy the letter</button>
+              </details>
+            </div>
+          </div>
+          <div class="g st" id="gl" hidden>
+            <h2>Your attempts</h2>
+            <p>The shorter the bar, the smaller the loss.</p>
+            <div class="try" id="gy"></div>
+          </div>
+          <a class="g nxg" href="#breach"
+            ><h2>Second challenge: you’ve been breached</h2>
+            <p>It’s 2 a.m. and customer data is being stolen. You have 72 hours.</p></a
+          >
+          <details class="g hw">
+            <summary>Where do these numbers come from?</summary>
+            <p>
+              The risks and their scores before and after treatment come from the Risk Register. Loss = impact
+              in EGP × how often it happens per year, using the project’s scale. For example, impact 5 counts
+              as 1 million EGP and likelihood 4 as 3 times a year.
+            </p>
+            <p style="margin-top: 8px">
+              The fix prices and the budget are invented for the game and are not in the project. The losses
+              are rough estimates.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="v-stories" class="v" hidden>
+        <div class="w">
+          <div class="g top">
+            <h1 tabindex="-1">3 attacks, moment by moment</h1>
+            <p>
+              Watch each story twice: once with no protection, and once after the project plan is in place.
+            </p>
+            <div class="row" id="st1"></div>
+          </div>
+          <div class="g sw" id="sw">
+            <svg class="sv" id="sv" viewBox="0 0 640 400" role="img"></svg>
+            <div class="hud">
+              <span>Time</span><span>Loss</span><span class="n" id="sc1"></span
+              ><span class="n" id="sl"></span>
+            </div>
+            <p class="cap" id="sp" aria-live="polite"></p>
+            <div class="ctl">
+              <button class="b p" id="sb" style="min-width: 128px"></button>
+              <div class="sg" id="sgs"></div>
+              <div class="row" id="st2"></div>
+            </div>
+          </div>
+          <div class="g st" id="se"></div>
+          <p class="g" style="padding: 14px 26px; font-size: 15px">
+            The stories are fictional, but they are based on real risks in the project. 1 million EGP is where
+            the project’s highest impact level starts.
+          </p>
+        </div>
+      </section>
+      <section id="v-breach" class="v" hidden>
+        <div class="w">
+          <div class="g top">
+            <h1 tabindex="-1">You’ve been breached. What do you do?</h1>
+            <p>
+              You have 6 decisions. Each one takes time and may cost you money. You must report to the
+              Personal Data Protection Center within 72 hours, as Law 151 requires.
+            </p>
+          </div>
+          <div class="g clk">
+            <div>
+              <span id="k1"></span><span class="n" id="k2"></span>
+              <div class="mt"><i id="k3"></i></div>
+            </div>
+            <div><span>Loss so far</span><span class="n" id="k4"></span></div>
+          </div>
+          <div class="g st" id="bq"></div>
+          <details class="g hw">
+            <summary>How does this relate to the project?</summary>
+            <p>
+              This challenge is built on two risks: R-035 (no incident response plan) and R-036 (late
+              reporting). Each decision maps to an ISO control, and none of those controls is complete at
+              VoltWay yet.
+            </p>
+            <p style="margin-top: 8px">
+              The 72 hours for the Center and 3 working days for customers come from Law 151 as written in the
+              project, and a lawyer must confirm them. The story, hours and losses are invented for the game.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="v-project" class="v" hidden>
+        <div class="w">
+          <div class="g top">
+            <h1 tabindex="-1">Is VoltWay ready for ISO 27001 certification?</h1>
+            <p>
+              Not yet: 8 of 90 requirements are complete. All the project data behind the game is here, in 5
+              parts.
+            </p>
+          </div>
+          <ol class="path">
+            <li>
+              <a class="g" href="#company"
+                ><span class="n">22</span>
+                <h3>What does the company do?</h3>
+                <small>sites: 20 stations, a head office and a small warehouse.</small></a
+              >
+            </li>
+            <li>
+              <a class="g" href="#risks"
+                ><span class="n">52</span>
+                <h3>What could hurt it?</h3>
+                <small>risks, 13 of them scored high.</small></a
+              >
+            </li>
+            <li>
+              <a class="g" href="#controls"
+                ><span class="n">93</span>
+                <h3>What protects it?</h3>
+                <small>ISO controls, 90 of them apply to us.</small></a
+              >
+            </li>
+            <li>
+              <a class="g" href="#ready"
+                ><span class="n">9%</span>
+                <h3>How ready is it?</h3>
+                <small>of the required controls are complete.</small></a
+              >
+            </li>
+            <li>
+              <a class="g" href="#plan"
+                ><span class="n">12</span>
+                <h3>Where do we start?</h3>
+                <small>high risks need their dates fixed, plus a priority list.</small></a
+              >
+            </li>
+          </ol>
+          <div class="g">
+            <h2>7 terms you’ll meet here</h2>
+            <dl class="gl">
+              <div>
+                <dt>ISO 27001</dt>
+                <dd>A global certificate that shows a company manages its information security properly.</dd>
+              </div>
+              <div>
+                <dt>Risk</dt>
+                <dd>Something bad that could happen to the company, with a cause and a result.</dd>
+              </div>
+              <div>
+                <dt>Control</dt>
+                <dd>Something we do to reduce a risk, like taking backups.</dd>
+              </div>
+              <div>
+                <dt>SoA</dt>
+                <dd>A list of all 93 controls: which we use, why, and how far we’ve got.</dd>
+              </div>
+              <div>
+                <dt>Before treatment (Inherent)</dt>
+                <dd>The risk score if we do nothing.</dd>
+              </div>
+              <div>
+                <dt>After treatment (Residual)</dt>
+                <dd>The score we expect once the whole plan is done.</dd>
+              </div>
+              <div>
+                <dt>Evidence</dt>
+                <dd>A document or screenshot that proves to the auditor that a control really works.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section id="v-company" class="v" hidden>
+        <div class="w">
+          <div class="g top">
+            <h1 tabindex="-1">What does the company do?</h1>
+            <p>
+              We need to know how the company works before we can say what could hurt it. VoltWay is
+              fictional, made for a course project, so every number here is an assumption.
+            </p>
+          </div>
+          <div class="g big">
+            <div><span class="n">85</span>employees, approximately</div>
+            <div><span class="n">20</span>charging stations</div>
+            <div><span class="n">2</span>people in IT and security</div>
+            <div><span class="n">0</span>servers in the office, all cloud</div>
+          </div>
+          <div class="g pf" id="pf"></div>
+          <a class="b p nx" href="#risks">Next: what could hurt it?</a>
+        </div>
+      </section>
+      <section id="v-risks" class="v" hidden>
+        <div class="w">
+          <div class="g top">
+            <h1 tabindex="-1">What could hurt it?</h1>
+            <p>
+              We found 52 risks. Each has a score: its impact (1 to 5) × its likelihood (1 to 5). Select any
+              risk to see its full story.
+            </p>
+          </div>
+          <div class="two">
+            <div class="st">
+              <div class="g st">
+                <h2>Risk map</h2>
+                <p>Each number is how many risks sit in that square. Select a square to see only those.</p>
+                <div class="hm" id="hm"></div>
+                <p style="font-size: 15px">Bottom to top: impact. Left to right: likelihood.</p>
+              </div>
+              <div class="g st">
+                <h2 id="lt"></h2>
+                <p>
+                  Every risk has a review date. If it passes, the owner gets an automatic email from the sheet
+                  every Sunday.
+                </p>
+                <div class="ch" id="late"></div>
+              </div>
+              <details class="g hw">
+                <summary>How are the 1 to 5 scores set?</summary>
+                <h3 style="margin-top: 10px">Impact</h3>
+                <div class="sc" id="s1"></div>
+                <h3 style="margin-top: 18px">Likelihood</h3>
+                <div class="sc" id="s2"></div>
+                <h3 style="margin-top: 18px">What the score means</h3>
+                <p><b>1 to 6, low:</b> accept it and check it every 3 months.</p>
+                <p><b>8 to 12, medium:</b> the risk owner can accept it, in writing and with a reason.</p>
+                <p>
+                  <b>15 to 25, high:</b> it must be treated. Only top management can accept it, temporarily
+                  and with a dated plan.
+                </p>
+              </details>
+            </div>
+            <div class="g st">
+              <div class="f">
+                <input
+                  type="search"
+                  id="rq"
+                  aria-label="Search risks"
+                  placeholder="Search: payment, password, R-010"
+                /><select id="rc" aria-label="Risk type"></select>
+              </div>
+              <div class="row" id="rl"></div>
+              <p id="rn" aria-live="polite"></p>
+              <div class="ls" id="rs"></div>
+            </div>
+          </div>
+          <a class="b p nx" href="#controls">Next: what protects it?</a>
+        </div>
+      </section>
+      <section id="v-controls" class="v" hidden>
+        <div class="w">
+          <div class="g top">
+            <h1 tabindex="-1">What protects it?</h1>
+            <p>
+              ISO 27001 has 93 controls. We went through them one by one: do we need it, why, and how far have
+              we got? This list is called the SoA, and it’s one of the first things an auditor asks for.
+            </p>
+          </div>
+          <div class="g st">
+            <div class="f">
+              <input
+                type="search"
+                id="cq"
+                aria-label="Search controls"
+                placeholder="Search: backup, 8.5"
+              /><select id="ct" aria-label="Group"></select>
+            </div>
+            <div class="row" id="cl"></div>
+            <p id="cn" aria-live="polite"></p>
+            <div class="ls" id="cs"></div>
+          </div>
+          <a class="b p nx" href="#ready">Next: how ready is it?</a>
+        </div>
+      </section>
+      <section id="v-ready" class="v" hidden>
+        <div class="w">
+          <div class="g top">
+            <h1 tabindex="-1">How ready is it?</h1>
+            <p>
+              A control counts as complete when it is fully in place and has evidence. The percentage =
+              complete ÷ required, and excluded controls don’t count.
+            </p>
+          </div>
+          <div class="two">
+            <div class="g st">
+              <div class="n pc">9%</div>
+              <h2>8 complete out of 90 required</h2>
+              <p>
+                The figure is low because the company is just starting: the policies are written, but the work
+                and the evidence are missing.
+              </p>
+            </div>
+            <div class="g st">
+              <h2>Which area is behind?</h2>
+              <div class="row" id="lg"></div>
+              <div id="th" class="st"></div>
+            </div>
+          </div>
+          <div class="g st">
+            <h2>If every date is met, we reach 100% in August 2027</h2>
+            <p>
+              Share complete at the end of each month, as long as each control finishes on time with its
+              evidence.
+            </p>
+            <div class="gr" id="gr"></div>
+          </div>
+          <div class="g st">
+            <h2>Who has the most left to do?</h2>
+            <p>Number of unfinished controls for each owner.</p>
+            <div class="ow" id="ow"></div>
+          </div>
+          <a class="b p nx" href="#plan">Next: where do we start?</a>
+        </div>
+      </section>
+      <section id="v-plan" class="v" hidden>
+        <div class="w">
+          <div class="g top">
+            <h1 tabindex="-1">Where do we start?</h1>
+            <p>
+              Two things: pick the controls that help most, and fix the dates that contradict each other in
+              the plan.
+            </p>
+          </div>
+          <div class="g st">
+            <h2>If we can only afford a few controls, which ones?</h2>
+            <p>Pick a number, and the site suggests the controls that help treat the most high risks.</p>
+            <div class="row" id="bg" style="direction: ltr"></div>
+            <div class="row" style="gap: 18px">
+              <span
+                class="n"
+                id="cv"
+                style="font-size: 64px; line-height: 1.1; color: var(--a); direction: ltr"
+              ></span>
+              <p style="flex: 1 1 220px">
+                high risks these controls help treat. That means treatment has started, not that the risk is
+                closed.
+              </p>
+            </div>
+            <ol class="pk" id="pk"></ol>
+          </div>
+          <div class="g st">
+            <h2>12 of 13 high risks are due before their treatment ends</h2>
+            <p>
+              White dot: the date the risk is due to close. Red bar: when its last control finishes. Select a
+              risk to see the fix.
+            </p>
+            <div class="mo">
+              <span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+            </div>
+            <div class="ls tl" id="cf"></div>
+          </div>
+          <a class="b nx" href="#home">Back to the game</a>
+        </div>
+      </section>
+    </main>
+    <footer class="w">
+      <p class="g" style="padding: 14px 26px; font-size: 15px">
+        VoltWay Egypt is a fictional company for a GRC course project. Data from the workbook dated 2 December
+        2026.
+      </p>
+    </footer>
+
+    <script src="js/i18n/ar.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/project.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/breach.js"></script>
+    <script src="js/stories.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
