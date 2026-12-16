@@ -570,8 +570,6 @@ const VW_AR = {
   'Risks by level': 'المخاطر حسب الدرجة',
   'Your changes': 'تعديلاتك',
   'Restore the starting values': 'رجّع القيم الأصلية',
-  'This is a demo copy that anyone can change. The other pages show the original project data from 2 December 2026.':
-    'دي نسخة تجريبية أي حد يقدر يغيّرها. باقي الصفحات بتعرض داتا المشروع الأصلية بتاريخ 2 ديسمبر 2026.',
   'Does it apply to us?': 'بينطبق علينا؟',
   'The change was not saved. Check the connection and try again.':
     'التعديل ماتحفظش. اتأكد من النت وجرّب تاني.',

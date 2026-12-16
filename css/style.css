@@ -1644,9 +1644,6 @@ header nav {
 .dk-log li > span {
   flex: 1 1 180px;
 }
-.dk-note {
-  font-size: 15px;
-}
 @media (max-width: 600px) {
   nav.g a {
     font-size: 13.5px;
