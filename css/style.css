@@ -17,7 +17,7 @@ body {
   background: #1d3230;
   color: #fff;
   font:
-    17px/1.7 "IBM Plex Sans Arabic",
+    17px/1.7 'IBM Plex Sans Arabic',
     Tahoma,
     sans-serif;
   overflow-x: clip;
@@ -115,7 +115,7 @@ button {
   text-decoration: none;
 }
 .b.p,
-.b[aria-pressed="true"] {
+.b[aria-pressed='true'] {
   background: #fff;
   color: var(--d);
   border-color: #fff;
@@ -428,7 +428,7 @@ dd {
   opacity: 0.62;
   cursor: not-allowed;
 }
-.cards button[aria-pressed="true"] {
+.cards button[aria-pressed='true'] {
   background: #fff;
   color: var(--d);
   border-color: #fff;
@@ -440,7 +440,7 @@ dd {
     sans-serif;
   color: var(--a);
 }
-.cards [aria-pressed="true"] .pr {
+.cards [aria-pressed='true'] .pr {
   color: #8a3f0c;
 }
 .cards small {
@@ -839,7 +839,7 @@ dd {
     sans-serif;
   padding: 0;
 }
-.hm button[aria-pressed="true"] {
+.hm button[aria-pressed='true'] {
   border-color: #fff;
   outline: 2px solid var(--d);
   outline-offset: -5px;
@@ -852,7 +852,7 @@ dd {
   align-self: center;
   font-weight: 600;
 }
-input[type="search"],
+input[type='search'],
 select {
   width: 100%;
   min-height: 48px;
@@ -984,7 +984,7 @@ select option {
   display: grid;
   place-items: center;
   font:
-    600 15px "IBM Plex Sans Arabic",
+    600 15px 'IBM Plex Sans Arabic',
     Tahoma,
     sans-serif;
 }
@@ -1113,7 +1113,7 @@ body:not(.in) .scene {
   margin-top: min(0px, calc(560px - 43.75vw));
 }
 @media (hover: none) {
-  .cards button:not([aria-pressed="true"]):hover:not(:disabled),
+  .cards button:not([aria-pressed='true']):hover:not(:disabled),
   .op button:hover:not(:disabled) {
     border-color: rgba(255, 255, 255, 0.3);
   }
@@ -1576,31 +1576,110 @@ header nav {
     padding: 2px 14px;
   }
 }
+/* control page */
+.dk-error {
+  color: #ffb3a3;
+  font-weight: 600;
+}
+.dk-error:empty {
+  display: none;
+}
+#dk-fields code,
+.dk-log code {
+  font:
+    14px/1.6 ui-monospace,
+    Consolas,
+    monospace;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+#dk-fields .row {
+  margin-top: 6px;
+}
+#dk-fields .b {
+  padding: 4px 20px;
+  min-height: 46px;
+}
+#dk-fields [aria-disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+#dk-fields input {
+  width: 100%;
+  max-width: 260px;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 16px;
+}
+.dk-result {
+  min-height: 44px;
+  border-top: 1px solid var(--ln);
+  padding-top: 14px;
+  justify-content: space-between;
+}
+.dk-main .n {
+  font-size: clamp(64px, 9vw, 100px);
+  line-height: 1.1;
+  color: var(--a);
+}
+.dk-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dk-log li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--ln);
+}
+.dk-log li > span {
+  flex: 1 1 180px;
+}
+.dk-note {
+  font-size: 15px;
+}
+@media (max-width: 600px) {
+  nav.g a {
+    font-size: 13.5px;
+  }
+  #dk-body > .g {
+    order: 0;
+  }
+}
 /* right to left (Arabic) */
-[dir="rtl"] nav a:first-child {
+[dir='rtl'] nav a:first-child {
   margin: 0 0 0 auto;
   padding-right: 0;
   padding-left: 12px;
 }
-[dir="rtl"] .ls summary b:first-child,
-[dir="rtl"] .pc,
-[dir="rtl"] .pk .n {
+[dir='rtl'] .ls summary b:first-child,
+[dir='rtl'] .pc,
+[dir='rtl'] .pk .n {
   text-align: right;
 }
-[dir="rtl"] .hud .n:last-child {
+[dir='rtl'] .hud .n:last-child {
   text-align: left;
 }
-[dir="rtl"] .sv text {
+[dir='rtl'] .sv text {
   direction: rtl;
 }
-[dir="rtl"] #bg {
+[dir='rtl'] #bg {
   justify-content: flex-end;
 }
-[dir="rtl"] .mo {
+[dir='rtl'] .mo {
   margin-inline: 94px 74px;
 }
 @media (max-width: 600px) {
-  [dir="rtl"] .mo {
+  [dir='rtl'] .mo {
     margin-inline: 84px 68px;
   }
 }

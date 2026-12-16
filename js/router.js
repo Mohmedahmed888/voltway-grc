@@ -4,6 +4,7 @@ const VIEWS = [
   'home',
   'stories',
   'breach',
+  'control',
   'project',
   'company',
   'risks',
@@ -16,10 +17,11 @@ function showView(f) {
   VIEWS.forEach((v) => ($('v-' + v).hidden = v != h));
   document.body.classList.toggle('in', h != 'home');
   document.querySelectorAll('nav a').forEach((a) => {
-    const on = a.hash == (['home', 'stories', 'breach'].includes(h) ? '#' + h : '#project');
+    const on = a.hash == (['home', 'stories', 'breach', 'control'].includes(h) ? '#' + h : '#project');
     on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   });
   onStoryView(h == 'stories');
+  onControlView(h == 'control');
   if (f) {
     scrollTo(0, 0);
     $('v-' + h)

@@ -560,6 +560,36 @@ const VW_AR = {
   'White dot: the date the risk is due to close. Red bar: when its last control finishes. Select a risk to see the fix.':
     'النقطة البيضا: الميعاد المكتوب لقفل الخطر. الخط الأحمر: لحد ما آخر إجراء بيعالجه يخلص. دوس على الخطر تشوف التعديل.',
   'Back to the game': 'ارجع للعبة',
-  'VoltWay Egypt is a fictional company for a GRC course project. Data from the workbook dated 2 December 2026.':
-    'VoltWay Egypt شركة متخيلة لمشروع GRC دراسي. الداتا من الـ workbook نسخة 2 ديسمبر 2026.',
+  'Control the sheet': 'اتحكم في الشيت',
+  'Change a control or a risk here. The choice goes into its cell in the sheet, and the figures update from the sheet’s formulas.':
+    'غيّر إجراء أو خطر من هنا. اختيارك بيتكتب في خليته في الشيت، والأرقام بتتحدث من معادلات الشيت.',
+  'Reading the sheet...': 'بنقرا الشيت...',
+  'Change a value': 'غيّر قيمة',
+  'Choose an item': 'اختار',
+  Dashboard: 'النتيجة',
+  'Risks by level': 'المخاطر حسب الدرجة',
+  'Your changes': 'تعديلاتك',
+  'Restore the starting values': 'رجّع القيم الأصلية',
+  'This is a demo copy that anyone can change. The other pages show the original project data from 2 December 2026.':
+    'دي نسخة تجريبية أي حد يقدر يغيّرها. باقي الصفحات بتعرض داتا المشروع الأصلية بتاريخ 2 ديسمبر 2026.',
+  'Does it apply to us?': 'بينطبق علينا؟',
+  'The change was not saved. Check the connection and try again.':
+    'التعديل ماتحفظش. اتأكد من النت وجرّب تاني.',
+  'The sheet did not answer. Trying again in a few seconds.': 'الشيت مردش. هنجرّب تاني بعد ثواني.',
+  'Connected to the Google Sheet': 'متصل بالـ Google Sheet',
+  'Open the sheet': 'افتح الشيت',
+  'Trial mode': 'وضع التجربة',
+  'No sheet is connected, so changes stay on this device.':
+    'مفيش شيت متصل، فالتعديلات بتفضل على جهازك.',
+  'ISO controls': 'إجراءات الآيزو',
+  Risks: 'المخاطر',
+  'Status now': 'الحالة دلوقتي',
+  'Score now': 'الدرجة دلوقتي',
+  'Review overdue': 'المراجعة متأخرة',
+  'Saving...': 'بيتحفظ...',
+  'complete out of': 'مكتمل من',
+  'Overdue reviews': 'مراجعات متأخرة',
+  Compliance: 'الالتزام',
+  'Nothing yet. Change a value and its cell appears here.': 'لسه مفيش. غيّر قيمة وهتظهر خليتها هنا.',
+  Controller: 'الكنترولر',
 };
