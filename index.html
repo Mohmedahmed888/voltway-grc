@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>VoltWay GRC | Live workbook</title>
+    <title>VoltWay | ISO 27001 Dashboard</title>
     <meta
       name="description"
-      content="Live, read-only control and risk dashboard for VoltWay GRC."
+      content="VoltWay ISO/IEC 27001 controls, risk treatment and compliance progress."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -85,7 +85,7 @@
     header.w .vw-management:focus-visible { outline:3px solid var(--a); outline-offset:3px }
     header.w .vw-management[aria-current="page"] { background:var(--a); color:var(--d) }
     .vw-management[aria-current="page"] svg { color:currentColor }
-    @media(min-width:601px) and (max-width:965px) {
+    @media(min-width:601px) and (max-width:1040px) {
       header.w { flex-wrap:wrap; gap:8px 12px }
       header.w nav.g { flex-basis:100% }
       header.w .vw-management { margin-inline-start:auto }
@@ -98,18 +98,29 @@
       header.w .vw-management { font-size:15px; padding-inline:10px }
     }
   </style>
+  <style>
+    .vw-scope-note { font-size:14px; line-height:1.5 }
+    .vw-actions .b { max-width:100%; white-space:normal }
+    @media(max-width:600px) {
+      header nav.g a[data-i="controller"] { flex-grow:1.7; line-height:1.2 }
+      header.w .vw-management { flex:0 1 auto; min-width:0; white-space:normal; text-align:center; line-height:1.2 }
+    }
+    @media(max-width:380px) {
+      header.w .vw-management { padding-inline:10px; font-size:15px; gap:6px }
+    }
+  </style>
   </head>
   <body>
     <div class="bg" aria-hidden="true"><img class="scene" src="assets/scene.svg" alt="" /></div>
 
     <header class="w">
-      <nav class="g" aria-label="Sections"><a href="#home" dir="ltr">VoltWay</a><a href="#home" data-i="home">Home</a><a href="#control" data-i="controller">Controller</a><a href="#risks" data-i="risks">Risks</a><a href="#controls" data-i="controls">Controls</a><a href="#ready" data-i="readiness">Readiness</a></nav>
+      <nav class="g" aria-label="Sections"><a href="#home" dir="ltr">VoltWay</a><a href="#home" data-i="home">Home</a><a href="#control" data-i="controller">Control Explorer</a><a href="#risks" data-i="risks">Risks</a><a href="#controls" data-i="controls">Controls</a><a href="#ready" data-i="readiness">Readiness</a></nav>
       <a href="#management" class="g vw-management">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2.5" y="2.5" width="19" height="19" rx="4.5"/>
             <path d="M7.5 16.5v-4m4.5 4v-9m4.5 9V10" stroke-width="2.2"/>
           </svg>
-          <span data-i="managementNav">Management</span>
+          <span data-i="managementNav">Executive Dashboard</span>
       </a>
       <button class="g" id="lang" type="button" lang="ar">عربي</button>
     </header>
@@ -153,10 +164,9 @@
         </div>
         <div class="hero">
           <div class="g say">
-            <h1 tabindex="-1" data-i="heroTitle">VoltWay GRC</h1>
-            <p data-i="heroDesc">A live view of VoltWay's ISO/IEC 27001 controls, risk register and compliance readiness.</p>
-            <p data-i="heroSub">The workbook is the single source of truth. View changes as they happen without editing the sheet from this site.</p>
-            <div class="row"><a class="b p" href="#control" data-i="controller">Controller</a><a class="b" href="#ready" data-i="charts">Compliance charts</a></div>
+            <h1 tabindex="-1" data-i="heroTitle">VoltWay</h1>
+            <p data-i="heroDesc">Track ISO/IEC 27001 controls, risk treatment and compliance progress.</p>
+            <div class="row"><a class="b p" href="#control" data-i="controller">Control Explorer</a><a class="b" href="#ready" data-i="charts">Compliance charts</a></div>
           </div>
           <svg
             class="car-s"
@@ -266,10 +276,10 @@
             <div class="big" id="homeMetrics"></div>
           </div>
           <ol class="path">
-            <li><a class="g" href="#control"><span class="n" id="homeControlCount">—</span><h3 data-i="controller">Controller</h3><small data-i="controllerDesc">Read any control or risk directly from the workbook.</small></a></li>
-            <li><a class="g" href="#risks"><span class="n" id="homeRisks">—</span><h3 data-i="riskRegister">Risk register</h3><small data-i="riskDesc">Live risks, scores and treatment details.</small></a></li>
-            <li><a class="g" href="#controls"><span class="n" id="homeControls">—</span><h3 data-i="soa">Statement of Applicability</h3><small data-i="soaDesc">All Annex A controls, with the original workbook fields.</small></a></li>
-            <li><a class="g" href="#ready"><span class="n" id="homeRate">—</span><h3 data-i="readiness">Readiness</h3><small data-i="readyDesc">Live compliance charts and planned implementation.</small></a></li>
+            <li><a class="g" href="#control"><span class="n" id="homeControlCount">—</span><h3 data-i="controller">Control Explorer</h3><small data-i="controllerDesc">Control details, evidence and linked risks.</small></a></li>
+            <li><a class="g" href="#risks"><span class="n" id="homeRisks">—</span><h3 data-i="riskRegister">Risk register</h3><small data-i="riskDesc">Risk scores, owners and treatment plans.</small></a></li>
+            <li><a class="g" href="#controls"><span class="n" id="homeControls">—</span><h3 data-i="soa">Statement of Applicability</h3><small data-i="soaDesc">ISO 27001 Annex A Controls</small></a></li>
+            <li><a class="g" href="#ready"><span class="n" id="homeRate">—</span><h3 data-i="readiness">Readiness</h3><small data-i="readyDesc">Compliance by domain and implementation progress.</small></a></li>
           </ol>
           <div class="two">
             <div class="g st"><h2 data-i="complianceStatus">Compliance status</h2><div class="n pc" id="homePercent">—</div><p id="homeComplete">—</p><div class="bar" id="homeBar"></div><div class="row" id="homeLegend"></div></div>
@@ -279,22 +289,22 @@
       </section>
       <section id="v-control" class="v" hidden>
         <div class="w">
-          <div class="g top"><h1 tabindex="-1" data-i="controller">Controller</h1><p data-i="controllerHelp">Live display of Google Sheets. Select any control or risk to see every field; changes are made only in the workbook.</p><div class="row"><span class="t" id="dk-mode" style="background:#ffc35a">Connecting…</span><span data-i="last">Last synced</span> <b id="dk-synced" dir="ltr">—</b></div><p class="dk-error" id="dk-error" role="status"></p></div>
+          <div class="g top"><h1 tabindex="-1" data-i="controller">Control Explorer</h1><p data-i="controllerHelp">Select a control or risk to view its details.</p><div class="row"><span class="t" id="dk-mode" style="background:#ffc35a">Connecting…</span><span data-i="last">Last synced</span> <b id="dk-synced" dir="ltr">—</b></div><p class="dk-error" id="dk-error" role="status"></p></div>
           <div class="two">
             <div class="g st"><h2 data-i="selectRecord">Choose an item</h2><div class="row" id="dk-type"></div><select id="dk-item" aria-label="Choose an item"></select><div class="st" id="dk-fields"></div><div class="row" id="dk-result"></div></div>
             <div class="st">
               <div class="g st"><h2 data-i="dashboard">Dashboard</h2><div class="row dk-main"><span class="n" id="dk-share" dir="ltr">—</span><p id="dk-count">—</p></div><div class="bar" id="dk-bar"></div><div class="row" id="dk-legend"></div><h3 data-i="riskLevels">Risks by level</h3><div class="row" id="dk-risks"></div><a class="b" href="#ready" data-i="charts">Compliance charts</a></div>
-              <div class="g st"><h2 data-i="liveChanges">Recent sheet changes</h2><p data-i="liveChangesDesc">Shows changes detected while this site is open. The site never writes back.</p><ol class="dk-log" id="dk-log"></ol></div>
+              <div class="g st"><h2 data-i="liveChanges">Recent changes</h2><p data-i="liveChangesDesc">Changes detected during this session.</p><ol class="dk-log" id="dk-log"></ol></div>
             </div>
           </div>
         </div>
       </section>
       <section id="v-risks" class="v" hidden>
         <div class="w">
-          <div class="g top"><h1 tabindex="-1" data-i="riskRegister">Risk register</h1><p data-i="riskPageDesc">Each risk is scored by impact × likelihood. All values and fields are read directly from the workbook.</p></div>
+          <div class="g top"><h1 tabindex="-1" data-i="riskRegister">Risk register</h1><p data-i="riskPageDesc">Risk score = impact × likelihood.</p></div>
           <div class="two">
             <div class="st">
-              <div class="g st"><h2 data-i="riskMap">Risk map</h2><p data-i="riskMapDesc">Each number is the count of risks at that impact and likelihood. Select a square to filter the list.</p><div class="hm" id="hm"></div><p style="font-size:15px" data-i="riskAxes">Bottom to top: impact. Left to right: likelihood.</p></div>
+              <div class="g st"><h2 data-i="riskMap">Risk map</h2><p data-i="riskMapDesc">Select a cell to view the risks it represents.</p><div class="hm" id="hm"></div><p style="font-size:15px" data-i="riskAxes">Impact increases upwards. Likelihood increases to the right.</p></div>
               <div class="g st"><h2 id="lt">—</h2><div class="ch" id="late"></div></div>
               <div class="g st"><h2 data-i="riskBeforeAfter">Inherent and residual risks</h2><div id="riskCompare" class="st"></div></div>
               <div class="g st"><h2 data-i="treatmentStatus">Treatment status</h2><div class="ow" id="riskTreatment"></div></div>
@@ -307,22 +317,22 @@
       </section>
       <section id="v-controls" class="v" hidden>
         <div class="w">
-          <div class="g top"><h1 tabindex="-1" data-i="soa">Statement of Applicability</h1><p data-i="soaDesc">All Annex A controls, with the original workbook fields.</p></div>
+          <div class="g top"><h1 tabindex="-1" data-i="soa">Statement of Applicability</h1><p data-i="soaDesc">ISO 27001 Annex A Controls</p></div>
           <div class="g st"><div class="f"><input type="search" id="cq" aria-label="Search controls" placeholder="Search: backup, 8.5"><select id="ct" aria-label="Group"></select></div><div class="row" id="cl"></div><p id="cn" aria-live="polite"></p><div class="ls" id="cs"></div></div>
           <a class="b p nx" href="#ready" data-i="charts">Compliance charts</a>
         </div>
       </section>
       <section id="v-ready" class="v" hidden>
         <div class="w">
-          <div class="g top"><h1 tabindex="-1" data-i="readiness">Readiness</h1><p data-i="readyHelp">Complete controls divided by required controls; excluded controls are not counted. Figures and graphs update from the workbook.</p></div>
+          <div class="g top"><h1 tabindex="-1" data-i="readiness">Readiness</h1><p data-i="readyHelp">Compliance is the percentage of applicable controls that are complete.</p></div>
           <div class="two">
             <div class="g st"><div class="n pc" id="readyPercent">—</div><h2 id="readyComplete">—</h2><div class="bar" id="readyBar"></div><div class="row" id="readyLegend"></div></div>
-            <div class="g st"><h2 data-i="areas">Which area is behind?</h2><div class="row" id="lg"></div><div id="th" class="st"></div></div>
+            <div class="g st"><h2 data-i="areas">Compliance by Domain</h2><div class="row" id="lg"></div><div id="th" class="st"></div></div>
           </div>
-          <div class="g st"><h2 data-i="forecast">Planned compliance progress</h2><p data-i="forecastDesc">Share expected complete at the end of each month, if every dated control finishes on time with evidence. This is a forecast, not actual compliance.</p><div class="gr" id="gr"></div></div>
-          <div class="g st"><h2 data-i="owners">Who has the most left to do?</h2><p data-i="ownersDesc">Number of unfinished controls for each owner.</p><div class="ow" id="ow"></div></div>
+          <div class="g st"><h2 data-i="forecast">Projected compliance</h2><p data-i="forecastDesc">Monthly projections assume controls are implemented on time with supporting evidence.</p><div class="gr" id="gr"></div></div>
+          <div class="g st"><h2 data-i="owners">Open Controls by Owner</h2><div class="ow" id="ow"></div></div>
           <div class="g st"><h2 data-i="controlTypes">Controls by type</h2><div class="ow" id="controlTypes"></div></div>
-          <a class="b p nx" href="#control" data-i="controller">Controller</a>
+          <a class="b p nx" href="#control" data-i="controller">Control Explorer</a>
         </div>
       </section>
     </main>
@@ -335,8 +345,8 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefine
 const statusColors={'Compliant':'#7fe0b0','In Progress':'#ffc35a','Non-Compliant':'#ff8f78','Excluded':'#d8d8d4','High':'#ff8f78','Medium':'#ffc35a','Low':'#7fe0b0'};
 const labelsAR={'Compliant':'متوافق','In Progress':'قيد التنفيذ','Non-Compliant':'غير متوافق','Excluded':'مستبعد','High':'عالية','Medium':'متوسطة','Low':'منخفضة','Yes':'نعم','No':'لا','Partially':'جزئياً','Not started':'لم يبدأ','Completed':'مكتمل'};
 const dict={
-en:{managementNav:'Management',heroTitle:'VoltWay GRC',heroDesc:"A live view of VoltWay’s ISO/IEC 27001 controls, risk register and compliance readiness.",heroSub:'The workbook is the single source of truth. View changes as they happen without editing the sheet from this site.',home:'Home',controller:'Controller',riskRegister:'Risk register',soa:'Statement of Applicability',readiness:'Readiness',controls:'Controls',risks:'Risks',charts:'Compliance charts',last:'Last synced',controllerDesc:'Read any control or risk directly from the workbook.',riskDesc:'Live risks, scores and treatment details.',soaDesc:'All Annex A controls, with the original workbook fields.',readyDesc:'Live compliance charts and planned implementation.',complianceStatus:'Compliance status',riskLevels:'Risks by level',riskMap:'Risk map',controllerHelp:'Live display of Google Sheets. Select any control or risk to see every field; changes are made only in the workbook.',selectRecord:'Choose an item',dashboard:'Dashboard',liveChanges:'Recent sheet changes',liveChangesDesc:'Shows changes detected while this site is open. The site never writes back.',riskPageDesc:'Each risk is scored by impact × likelihood. All values and fields are read directly from the workbook.',riskMapDesc:'Each number is the count of risks at that impact and likelihood. Select a square to filter the list.',riskAxes:'Bottom to top: impact. Left to right: likelihood.',riskBeforeAfter:'Inherent and residual risks',treatmentStatus:'Treatment status',riskCategory:'Risk categories',viewControls:'View controls',readyHelp:'Complete controls divided by required controls; excluded controls are not counted. Figures and graphs update from the workbook.',areas:'Which area is behind?',forecast:'Planned compliance progress',forecastDesc:'Share expected complete at the end of each month, if every dated control finishes on time with evidence. This is a forecast, not actual compliance.',owners:'Who has the most left to do?',ownersDesc:'Number of unfinished controls for each owner.',controlTypes:'Controls by type',connected:'Connected to Google Sheets · read only',connecting:'Connecting…',error:'Connection issue',retry:'Could not refresh. Showing last successful data; trying again automatically.',all:'All',allGroups:'All groups',allCategories:'All categories',complete:'complete out of',required:'required',applicable:'Applicable',total:'Total controls',excluded:'Excluded',overdue:'Reviews overdue',inherent:'Inherent',residual:'Residual',noChanges:'No changes detected yet.',searchControl:'Search: backup, 8.5',searchRisk:'Search: payment, password, R-010',match:'matching records',noRecords:'No matching records.',noData:'Reading the workbook…',status:'Status',score:'Score',type:'Type'},
-ar:{managementNav:'لوحة الإدارة',heroTitle:'VoltWay GRC',heroDesc:'عرض مباشر لضوابط ISO/IEC 27001 وسجل المخاطر ومدى جاهزية VoltWay.',heroSub:'الشيت هو المصدر الأساسي للبيانات. تابع التغييرات فوراً دون تعديل الشيت من الموقع.',home:'الرئيسية',controller:'الكنترولر',riskRegister:'سجل المخاطر',soa:'بيان قابلية التطبيق',readiness:'الجاهزية',controls:'الضوابط',risks:'المخاطر',charts:'رسومات الامتثال',last:'آخر تحديث',controllerDesc:'عرض أي ضابط أو خطر من الشيت مباشرة.',riskDesc:'المخاطر ودرجاتها وتفاصيل معالجتها.',soaDesc:'جميع ضوابط Annex A بكل حقول الشيت الأصلية.',readyDesc:'رسومات الامتثال وخطة التنفيذ.',complianceStatus:'حالة الامتثال',riskLevels:'المخاطر حسب المستوى',riskMap:'خريطة المخاطر',controllerHelp:'عرض مباشر من الشيت. اختر ضابطاً أو خطراً لعرض كل الحقول؛ التعديل يتم من الشيت فقط.',selectRecord:'اختر سجلاً',dashboard:'لوحة البيانات',liveChanges:'آخر تغييرات الشيت',liveChangesDesc:'يعرض التغييرات المكتشفة أثناء فتح الموقع. لا يعدل الشيت.',riskPageDesc:'درجة كل خطر = التأثير × الاحتمالية. جميع القيم والحقول من الشيت.',riskMapDesc:'كل رقم هو عدد المخاطر عند التأثير والاحتمالية. اضغط خلية لتصفية القائمة.',riskAxes:'من أسفل لأعلى: التأثير. من اليسار لليمين: الاحتمالية.',riskBeforeAfter:'المخاطر الأولية والمتبقية',treatmentStatus:'حالة المعالجة',riskCategory:'فئات المخاطر',viewControls:'عرض الضوابط',readyHelp:'عدد الضوابط المكتملة ÷ الضوابط المطلوبة، دون احتساب المستبعدة. يتم تحديث الأرقام والرسومات من الشيت.',areas:'أي مجموعة متأخرة؟',forecast:'توقع تقدم الامتثال',forecastDesc:'نسبة الاكتمال المتوقعة بنهاية كل شهر بشرط تنفيذ الضوابط في موعدها مع الأدلة. هذا توقع وليس الامتثال الحالي.',owners:'من لديه أكبر عدد من المهام؟',ownersDesc:'عدد الضوابط غير المكتملة لكل مسؤول.',controlTypes:'الضوابط حسب النوع',connected:'متصل بالشيت · قراءة فقط',connecting:'جاري الاتصال…',error:'مشكلة في الاتصال',retry:'تعذر التحديث. يتم عرض آخر بيانات ناجحة وإعادة المحاولة تلقائياً.',all:'الكل',allGroups:'كل المجموعات',allCategories:'كل الفئات',complete:'مكتمل من',required:'مطلوب',applicable:'قابل للتطبيق',total:'إجمالي الضوابط',excluded:'مستبعد',overdue:'المراجعات المتأخرة',inherent:'أولية',residual:'متبقية',noChanges:'لم يتم اكتشاف تغييرات بعد.',searchControl:'ابحث: Backup أو 8.5',searchRisk:'ابحث: Payment أو R-010',match:'نتيجة',noRecords:'لا توجد نتائج مطابقة.',noData:'جاري قراءة الشيت…',status:'الحالة',score:'الدرجة',type:'النوع'}
+en:{managementNav:"Executive Dashboard",heroTitle:"VoltWay",heroDesc:"Track ISO/IEC 27001 controls, risk treatment and compliance progress.",home:'Home',controller:"Control Explorer",riskRegister:'Risk register',soa:'Statement of Applicability',readiness:'Readiness',controls:'Controls',risks:'Risks',charts:'Compliance charts',last:'Last synced',controllerDesc:"Control details, evidence and linked risks.",riskDesc:"Risk scores, owners and treatment plans.",soaDesc:"ISO 27001 Annex A Controls",readyDesc:"Compliance by domain and implementation progress.",complianceStatus:'Compliance status',riskLevels:'Risks by level',riskMap:'Risk map',controllerHelp:"Select a control or risk to view its details.",selectRecord:'Choose an item',dashboard:'Dashboard',liveChanges:"Recent changes",liveChangesDesc:"Changes detected during this session.",riskPageDesc:"Risk score = impact × likelihood.",riskMapDesc:"Select a cell to view the risks it represents.",riskAxes:"Impact increases upwards. Likelihood increases to the right.",riskBeforeAfter:'Inherent and residual risks',treatmentStatus:'Treatment status',riskCategory:'Risk categories',viewControls:'View controls',readyHelp:"Compliance is the percentage of applicable controls that are complete.",areas:"Compliance by Domain",forecast:"Projected compliance",forecastDesc:"Monthly projections assume controls are implemented on time with supporting evidence.",owners:"Open Controls by Owner",controlTypes:'Controls by type',connected:"Connected · Read Only",connecting:'Connecting…',error:'Connection issue',retry:"Update failed. Showing the last available data while we retry.",all:'All',allGroups:'All groups',allCategories:'All categories',complete:'complete out of',required:'required',applicable:'Applicable',total:'Total controls',excluded:'Excluded',overdue:'Reviews overdue',inherent:'Inherent',residual:'Residual',noChanges:"No changes this session.",searchControl:'Search: backup, 8.5',searchRisk:'Search: payment, password, R-010',match:'matching records',noRecords:'No matching records.',noData:"Loading data…",status:'Status',score:'Score',type:'Type'},
+ar:{managementNav:"لوحة الإدارة التنفيذية",heroTitle:"VoltWay",heroDesc:"متابعة ضوابط ISO/IEC 27001 ومعالجة المخاطر وتقدّم الامتثال.",home:'الرئيسية',controller:"مستكشف الضوابط",riskRegister:'سجل المخاطر',soa:'بيان قابلية التطبيق',readiness:'الجاهزية',controls:'الضوابط',risks:'المخاطر',charts:"مخططات الامتثال",last:'آخر تحديث',controllerDesc:"تفاصيل الضوابط والأدلة والمخاطر المرتبطة بها.",riskDesc:"درجات المخاطر والمسؤولون عنها وخطط المعالجة.",soaDesc:"ضوابط الملحق A لمعيار ISO 27001",readyDesc:"نسب الامتثال حسب المجموعة وتقدّم التنفيذ.",complianceStatus:'حالة الامتثال',riskLevels:'المخاطر حسب المستوى',riskMap:'خريطة المخاطر',controllerHelp:"اختر ضابطًا أو خطرًا لعرض التفاصيل.",selectRecord:'اختر سجلاً',dashboard:'لوحة البيانات',liveChanges:"آخر التغييرات",liveChangesDesc:"التغييرات التي رُصدت خلال هذه الجلسة.",riskPageDesc:"درجة الخطر = التأثير × الاحتمالية.",riskMapDesc:"اختر خلية لعرض المخاطر المرتبطة بها.",riskAxes:'من أسفل لأعلى: التأثير. من اليسار لليمين: الاحتمالية.',riskBeforeAfter:'المخاطر الأولية والمتبقية',treatmentStatus:'حالة المعالجة',riskCategory:'فئات المخاطر',viewControls:'عرض الضوابط',readyHelp:"نسبة الامتثال هي نسبة الضوابط المكتملة من إجمالي الضوابط القابلة للتطبيق.",areas:"نسبة الامتثال حسب المجموعة",forecast:"نسبة الامتثال المتوقعة",forecastDesc:"تفترض التقديرات الشهرية تنفيذ الضوابط في مواعيدها وتوفير الأدلة المطلوبة.",owners:"الضوابط المفتوحة حسب المسؤول",controlTypes:'الضوابط حسب النوع',connected:"متصل · قراءة فقط",connecting:'جاري الاتصال…',error:'مشكلة في الاتصال',retry:"تعذر التحديث. تظهر آخر بيانات متاحة لحين استعادة الاتصال.",all:'الكل',allGroups:'كل المجموعات',allCategories:'كل الفئات',complete:'مكتمل من',required:'مطلوب',applicable:'قابل للتطبيق',total:'إجمالي الضوابط',excluded:'مستبعد',overdue:'المراجعات المتأخرة',inherent:'أولية',residual:'متبقية',noChanges:"لا توجد تغييرات خلال هذه الجلسة.",searchControl:'ابحث: Backup أو 8.5',searchRisk:'ابحث: Payment أو R-010',match:'نتيجة',noRecords:'لا توجد نتائج مطابقة.',noData:"جارٍ تحميل البيانات…",status:'الحالة',score:'الدرجة',type:'النوع'}
 };
 let lang=new URLSearchParams(location.search).get('lang')==='ar'?'ar':'en',data=null,signature='',active='home',busy=false,mode='controls',chosen={controls:'8.17',risks:'R-001'},controlFilter='',riskFilter='',cellFilter='',changes=[],error=false;
 const t=k=>dict[lang][k]||k;const label=v=>lang==='ar'?(labelsAR[v]||v):v;
@@ -372,7 +382,7 @@ function renderAll(){if(!data)return;hub?.prepare(data);renderOverview();renderD
 const pages=['home','control','risks','controls','ready',...(hub?.extra||[])];
 function route(){active=location.hash.slice(1).split('/')[0];if(!pages.includes(active))active='home';for(const page of pages)$('v-'+page).hidden=page!==active;document.body.classList.toggle('in',active!=='home');document.querySelectorAll('header a').forEach(a=>{if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});hub?.navigate();scrollTo(0,0);if(!document.hidden)sync()}
 function connection(){hub?.live();const status=error?t('error'):data?t('connected'):t('connecting');for(const id of ['syncState','dk-mode']){text(id,status);$(id).style.background=error?'#ff8f78':data?'#7fe0b0':'#ffc35a'}$('syncError').hidden=!error;text('syncError',error?t('retry'):'');text('dk-error',error?t('retry'):'');if(data){const stamp=new Date(data.updatedAt).toLocaleTimeString(lang==='ar'?'ar-EG':'en-GB');text('synced',stamp);text('dk-synced',stamp)}}
-function translate(){hub?.toolLabels();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));$('lang').textContent=lang==='ar'?'English':'عربي';$('cq').placeholder=t('searchControl');$('rq').placeholder=t('searchRisk');connection();renderAll()}
+function translate(){hub?.toolLabels();document.documentElement.lang=lang;document.title=lang==='ar'?'VoltWay | لوحة الامتثال لمعيار ISO 27001':'VoltWay | ISO 27001 Dashboard';document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));$('lang').textContent=lang==='ar'?'English':'عربي';$('cq').placeholder=t('searchControl');$('rq').placeholder=t('searchRisk');connection();renderAll()}
 async function sync(){if(busy||document.hidden)return;busy=true;try{const response=await fetch('/api/sheet',{cache:'no-store',signal:AbortSignal.timeout(12000)});const next=await response.json();if(!response.ok||!next.ok)throw new Error('sheet');const sig=JSON.stringify([next.controls,next.risks,next.dashboard,next.riskSummary]);error=false;if(sig!==signature){collectChanges(data,next);data=next;signature=sig;renderAll()}else{data=next}connection()}catch(err){console.error('VoltWay refresh:',err);error=true;connection()}finally{busy=false}}
 hub?.mount();
 $('dk-item').onchange=e=>{chosen[mode]=e.target.value;renderDesk();hub?.deskAddress()};$('cq').oninput=renderControls;$('ct').onchange=renderControls;$('rq').oninput=renderRisks;$('rc').onchange=renderRisks;$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';translate()};window.addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});translate();route();setInterval(sync,1000);
