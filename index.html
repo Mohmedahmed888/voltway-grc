@@ -169,70 +169,6 @@
           </svg>
         </div>
 
-        <div class="w" id="game">
-          <div class="g top">
-            <h2>Choose what to buy</h2>
-            <p>
-              Each card is a fix from the project plan, with its price and what you lose if the problem
-              happens without it.
-            </p>
-            <div class="row" id="lvl" role="group" aria-label="Budget"></div>
-          </div>
-          <div class="cards g" id="gc" style="padding: 18px"></div>
-          <div class="g pay">
-            <div>
-              <b id="gm" aria-live="polite"></b>
-              <div class="mt"><i id="gb"></i></div>
-            </div>
-            <button class="b p" id="go">Run the year</button>
-          </div>
-          <div class="g st" id="gr2" hidden tabindex="-1">
-            <h2 id="g1">The year is running...</h2>
-            <ol class="ev" id="ge"></ol>
-            <div id="gx" class="st" hidden>
-              <div>
-                <span>Total loss</span>
-                <div class="n tot" id="gt"></div>
-              </div>
-              <div class="strs" id="stars" role="img"></div>
-              <p id="gh"></p>
-              <div class="row">
-                <button class="b p" id="ga">Adjust and try again</button
-                ><button class="b" id="g0">Start over</button
-                ><button class="b" id="gw" hidden>Show the best answer</button>
-              </div>
-              <details class="hw">
-                <summary>Your decision as a letter to the board</summary>
-                <div class="mem" id="mem"></div>
-                <button class="b" id="mc" style="margin-top: 12px">Copy the letter</button>
-              </details>
-            </div>
-          </div>
-          <div class="g st" id="gl" hidden>
-            <h2>Your attempts</h2>
-            <p>The shorter the bar, the smaller the loss.</p>
-            <div class="try" id="gy"></div>
-          </div>
-          <a class="g nxg" href="#breach"
-            ><h2>Second challenge: you’ve been breached</h2>
-            <p>It’s 2 a.m. and customer data is being stolen. You have 72 hours.</p></a
-          >
-          <details class="g hw">
-            <summary>Where do these numbers come from?</summary>
-            <p>
-              The risks and their scores before and after treatment come from the Risk Register. Loss = impact
-              in EGP × how often it happens per year, using the project’s scale. For example, impact 5 counts
-              as 1 million EGP and likelihood 4 as 3 times a year.
-            </p>
-            <p style="margin-top: 8px">
-              The fix prices and the budget are invented for the game and are not in the project. The losses
-              are rough estimates.
-            </p>
-          </details>
-        </div>
-      </section>
-      <section id="v-stories" class="v" hidden>
-        
         <div class="w">
           <div class="g st">
             <div class="row"><span id="syncState" class="t" style="background:#ffc35a">Connecting…</span><span data-i="last">Last synced</span> <b id="synced" dir="ltr">—</b></div>
@@ -345,7 +281,7 @@ const pages=['home','control','risks','controls','ready'];
 function route(){active=location.hash.slice(1);if(!pages.includes(active))active='home';for(const page of pages)$('v-'+page).hidden=page!==active;document.body.classList.toggle('in',active!=='home');document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});scrollTo(0,0);if(!document.hidden)sync()}
 function connection(){const status=error?t('error'):data?t('connected'):t('connecting');for(const id of ['syncState','dk-mode']){text(id,status);$(id).style.background=error?'#ff8f78':data?'#7fe0b0':'#ffc35a'}$('syncError').hidden=!error;text('syncError',error?t('retry'):'');text('dk-error',error?t('retry'):'');if(data){const stamp=new Date(data.updatedAt).toLocaleTimeString(lang==='ar'?'ar-EG':'en-GB');text('synced',stamp);text('dk-synced',stamp)}}
 function translate(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));$('lang').textContent=lang==='ar'?'English':'عربي';$('cq').placeholder=t('searchControl');$('rq').placeholder=t('searchRisk');connection();renderAll()}
-async function sync(){if(busy||document.hidden)return;busy=true;try{const response=await fetch('/api/sheet',{cache:'no-store',signal:AbortSignal.timeout(12000)});const next=await response.json();if(!response.ok||!next.ok)throw new Error('sheet');const sig=JSON.stringify([next.controls,next.risks,next.dashboard,next.riskSummary]);error=false;if(sig!==signature){collectChanges(data,next);data=next;signature=sig;renderAll()}else{data=next}connection()}catch(_){error=true;connection()}finally{busy=false}}
+async function sync(){if(busy||document.hidden)return;busy=true;try{const response=await fetch('/api/sheet',{cache:'no-store',signal:AbortSignal.timeout(12000)});const next=await response.json();if(!response.ok||!next.ok)throw new Error('sheet');const sig=JSON.stringify([next.controls,next.risks,next.dashboard,next.riskSummary]);error=false;if(sig!==signature){collectChanges(data,next);data=next;signature=sig;renderAll()}else{data=next}connection()}catch(err){console.error('VoltWay refresh:',err);error=true;connection()}finally{busy=false}}
 $('dk-item').onchange=e=>{chosen[mode]=e.target.value;renderDesk()};$('cq').oninput=renderControls;$('ct').onchange=renderControls;$('rq').oninput=renderRisks;$('rc').onchange=renderRisks;$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';translate()};window.addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});translate();route();setInterval(sync,1000);
 
 $('whs').innerHTML = [160, 520]
