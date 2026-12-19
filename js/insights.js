@@ -140,9 +140,9 @@ const insights = (() => {
     a.dir='auto';
     return a;
   }
-  const alertTitle=()=>name('Alerts','التنبيهات')+(model?' ('+model.count+')':'');
+  const alertTitle=()=>name('Risk & Compliance Alerts','تنبيهات المخاطر والامتثال')+(model?' ('+model.count+')':'');
   function tools(target,omit='') {
-    const items=[['management',name('Management','الإدارة')],['alerts',alertTitle()],['simulation',name('What if?','المحاكاة')]];
+    const items=[['management',t('managementNav')],['alerts',alertTitle()],['simulation',name('Simulation','المحاكاة')]];
     target.replaceChildren(...items.filter(([page])=>page!==omit).map(([page,title])=>link(title,page)));
   }
   function header(key,title,subtitle){
@@ -151,7 +151,9 @@ const insights = (() => {
     const nav=el('div',null,'row vw-actions');tools(nav,key);
     if(key!=='management')nav.append(link(t('controller'),'control'));
     const connection=el('p',null,'vw-connection');connection.id='vw-state-'+key;
-    box.append(h,el('p',subtitle),nav,connection);
+    box.append(h);
+    if(subtitle)box.append(el('p',subtitle));
+    box.append(nav,connection);
     return box;
   }
   function charge(fill,isTest=false) {
@@ -207,7 +209,7 @@ const insights = (() => {
     const heading=isRisk?name('Linked controls','الضوابط المرتبطة'):name('Linked risks','المخاطر المرتبطة');
     head.append(el('h3',heading+' ('+linked.length+')'));
     if(!isRisk && applicable(row) && !complete(row)){
-      head.append(link(name('Try in simulation','جرّب في المحاكاة'),'simulation/'+encodeURIComponent(cid(row)),'vw-id'));
+      head.append(link(name('Simulate this control','محاكاة تنفيذ الضابط'),'simulation/'+encodeURIComponent(cid(row)),'vw-id'));
     }
     box.append(head);
     if(isRisk){
@@ -258,7 +260,7 @@ const insights = (() => {
     out.replaceChildren(stats,charge(result.required?result.after*100/result.required:0,true),
       el('p',name(current.length+' selected · '+result.risks+' linked risks',current.length+' ضوابط مختارة · '+result.risks+' مخاطر مرتبطة')));
     if(result.partial) out.append(el('p',name('Missing evidence on '+result.partial+' selected controls. They stay in progress.','ينقص الدليل في '+result.partial+' من الضوابط المختارة. تظل قيد التنفيذ.')));
-    if(revised)out.append(el('p',name('Workbook updated. The scenario now uses the latest applicable controls.','اتحدّث الشيت. المحاكاة مبنية على آخر بيانات الضوابط القابلة للتطبيق.')));
+    if(revised)out.append(el('p',name('Simulation updated to reflect the latest control data.','تم تحديث المحاكاة وفقًا لأحدث بيانات الضوابط.')));
     basket.replaceChildren();
     const reset=$('vw-reset'); reset.disabled=!current.length;
     for(const c of current){
@@ -282,19 +284,19 @@ const insights = (() => {
   }
   function simulation(root,pick) {
     if(pick && model.open.some(c=>cid(c)===pick) && !choices.has(pick))choices.set(pick,true);
-    const heading=header('simulation',name('What-if simulation','محاكاة التنفيذ'),
-      name('Assume the selected controls are fully implemented. Only controls with evidence count as compliant. Risk scores stay as recorded.','بنفترض تنفيذ الضوابط المختارة بالكامل. الضوابط اللي معاها دليل بس بتتحسب متوافقة. درجات المخاطر تفضل زي ما هي في الشيت.'));
-    const local=pill(name('Local scenario · no changes to Google Sheets','محاكاة محلية · بدون تعديل في الشيت'),'#ffc35a');heading.querySelector('.row').prepend(local);
-    const pair=el('div',null,'two'), input=panel(name('Choose controls','اختار الضوابط')),results=panel(name('Before and after','قبل وبعد'));
+    const heading=header('simulation',name('Compliance Simulator','محاكي الامتثال'),
+      name('See how implementing selected controls would affect compliance. Each control requires evidence. Risk scores remain unchanged.','تعرض المحاكاة أثر تنفيذ الضوابط المختارة على نسبة الامتثال. يُشترط توفر دليل لإثبات الامتثال. تظل درجات المخاطر دون تغيير.'));
+    const local=pill(name('Simulation only','محاكاة فقط'),'#ffc35a');heading.querySelector('.row').prepend(local);
+    const pair=el('div',null,'two'), input=panel(name('Choose controls','اختر الضوابط')),results=panel(name('Before and after','قبل وبعد'));
     const search=el('input'); search.id='vw-search';search.type='search';search.placeholder=t('searchControl');search.setAttribute('aria-label',search.placeholder);search.oninput=renderPicker;
     const select=el('select');select.id='vw-pick';select.setAttribute('aria-label',t('controls'));
-    const add=action(name('Simulate implementation','جرّب التنفيذ'),()=>{
+    const add=action(name('Add to simulation','إضافة إلى المحاكاة'),()=>{
       if(!select.value)return; choices.set(select.value,true);renderPicker();updateSimulation();
     },'b p');
     add.id='vw-add';
     const basket=el('div',null,'st');basket.id='vw-basket';
     const out=el('div',null,'st');out.id='vw-results';out.setAttribute('aria-live','polite');
-    const clear=action(name('Reset scenario','تصفير المحاكاة'),()=>{choices.clear();revised=false;search.value='';renderPicker();updateSimulation()});clear.id='vw-reset';
+    const clear=action(name('Reset simulation','إعادة ضبط المحاكاة'),()=>{choices.clear();revised=false;search.value='';renderPicker();updateSimulation()});clear.id='vw-reset';
     input.append(search,select,add,basket);results.append(out,clear);
     pair.append(input,results);root.replaceChildren(heading,pair);
     renderPicker();updateSimulation();
@@ -302,17 +304,17 @@ const insights = (() => {
 
   function definitions(){
     return {
-      untreated:name('High risks with no action or treatment not started','مخاطر عالية لم تبدأ معالجتها أو بدون إجراء'),
-      late:name('Open controls past their target date','ضوابط مفتوحة عدّت تاريخ التنفيذ'),
+      untreated:name('High risks with no action or treatment not started','مخاطر عالية لم تبدأ معالجتها أو لم يُحدّد لها إجراء'),
+      late:name('Open controls past their target date','ضوابط مفتوحة تجاوزت موعد التنفيذ'),
       evidence:name('Implemented without evidence','ضوابط منفّذة بدون دليل'),
-      conflicts:name('Risk dates ahead of linked controls','مخاطر ميعادها قبل انتهاء الضوابط المرتبطة'),
+      conflicts:name('Risk dates ahead of linked controls','مخاطر يحل موعد معالجتها قبل تنفيذ الضوابط المرتبطة بها'),
       reviews:name('Overdue risk reviews','مراجعات المخاطر المتأخرة')
     };
   }
   function alerts(root){
     const titles=definitions(), colors=['#ff8f78','#ffa361','#ffc35a','#ff8f78','#ffc35a'];
-    const heading=header('alerts',name('Smart alerts','التنبيهات'),
-      name('Based on the latest workbook values and today’s date in Cairo. Each date conflict is grouped under its risk.','حسب آخر بيانات الشيت وتاريخ النهارده في القاهرة. تعارضات المواعيد متجمّعة حسب الخطر.'));
+    const heading=header('alerts',name('Risk & Compliance Alerts','تنبيهات المخاطر والامتثال'),
+      name('Deadlines use Cairo time. Date conflicts are grouped by risk.','تُحتسب المواعيد بتوقيت القاهرة، وتُجمع تعارضات المواعيد حسب الخطر.'));
     const openSections=new Set([...root.querySelectorAll('details[open]')].map(d=>d.id));
     const blocks=Object.entries(model.alerts).map(([key,items],index)=>{
       const box=el('details',null,'g hw vw-fold');box.id='vw-'+key;
@@ -328,7 +330,7 @@ const insights = (() => {
         head.append(record(type,idOf(r,type)),el('b',isControl?titleOf(r,type):r[3]||r[2]),
           pill(label(isControl?r[13]:r[7]),statusColors[isControl?r[13]:r[7]]));
         row.append(head);
-        const summaryText = isControl ? [r[8],r[12],key==='evidence'?name('Evidence needed','محتاج دليل'):''] :
+        const summaryText = isControl ? [r[8],r[12],key==='evidence'?name('Evidence needed','الدليل مطلوب'):''] :
           [r[20],key==='reviews'?r[21]:r[11],key==='reviews'?r[22]:!r[9]?name('No action recorded','بدون إجراء مسجّل'):r[12]];
         row.append(el('p',summaryText.filter(Boolean).join(' · ')));
         if(isMismatch){
@@ -346,10 +348,10 @@ const insights = (() => {
   const groupNote=()=>name('Based on control owners. Engineering includes cloud, IT includes security, and operations includes field maintenance. Excluded controls do not count.',
     'التجميع حسب مسؤول الضابط. الهندسة تشمل السحابة، وتكنولوجيا المعلومات تشمل الأمن، والتشغيل يشمل الصيانة الميدانية. الضوابط المستبعدة خارج الحساب.');
   const priorityNote=()=>name('Open controls ranked by number of linked high risks, then overdue status and nearest deadline.',
-    'بنرتّب الضوابط المفتوحة حسب عدد المخاطر العالية المرتبطة، ثم التأخير وأقرب موعد تنفيذ.');
+    'تُرتّب الضوابط المفتوحة حسب عدد المخاطر العالية المرتبطة بها، ثم التأخير وأقرب موعد للتنفيذ.');
   function management(root){
-    const heading=header('management',name('Management dashboard','لوحة الإدارة'),
-      name('Live workbook figures. What-if choices are excluded from this view and its PDF.','الأرقام الفعلية من الشيت. اختيارات المحاكاة مش داخلة في اللوحة أو التقرير.'));
+    const heading=header('management',t('managementNav'));
+    const scopeNote=el('small',name('The dashboard and PDF exclude simulation results.','لا تشمل اللوحة وتقرير PDF نتائج المحاكاة.'),'vw-scope-note');
     const download=action(name('Download PDF','تنزيل PDF'),async()=>{
       const snap=data, calc=model, stale=error, locale=lang;
       download.disabled=true;
@@ -359,14 +361,14 @@ const insights = (() => {
         a.href=url;a.download='VoltWay-GRC-'+calc.day+'.pdf';
         document.body.append(a);a.click();a.remove();
         setTimeout(()=>URL.revokeObjectURL(url),60000);
-      }catch(err){console.error(err);text('vw-export-note',name('PDF export failed. Please try again.','تعذر تجهيز التقرير. جرّب تاني.'))}
+      }catch(err){console.error(err);text('vw-export-note',name('PDF export failed. Please try again.','تعذر إعداد التقرير. يُرجى المحاولة مرة أخرى.'))}
       finally{download.disabled=false}
     },'b p');
     const note=el('p'); note.id='vw-export-note';note.setAttribute('role','status');
-    heading.querySelector('.row').prepend(download);heading.append(note);
+    heading.querySelector('.row').prepend(download);heading.append(scopeNote,note);
     const metrics=el('div',null,'big');
     const peak=model.groups[0]?.open || 0;
-    for(const [v,k] of [[percent(),t('complianceStatus')],[data.riskSummary.high,label('High')+' · '+t('risks')],[model.open.length,name('Open controls','الضوابط المفتوحة')],[model.count,name('Alerts','التنبيهات')]]){
+    for(const [v,k] of [[percent(),t('complianceStatus')],[data.riskSummary.high,name('High risks','المخاطر العالية')],[model.open.length,name('Open controls','الضوابط المفتوحة')],[model.count,name('Alerts','التنبيهات')]]){
       const n=el('div');n.append(el('span',v,'n'),el('p',k));metrics.append(n);
     }
     heading.append(metrics);
@@ -385,7 +387,7 @@ const insights = (() => {
       const box=el('div',null,'vw-entry'), h=el('div',null,'row');
       h.append(record('controls',cid(c)),pill(label(c[13]),statusColors[c[13]]),el('small',name('High risks · ','مخاطر عالية · ')+exposed.length));
       box.append(h,el('b',titleOf(c,'controls')),el('p',[c[8],c[12]].filter(Boolean).join(' · ')),
-        link(name('Try in simulation','جرّب في المحاكاة'),'simulation/'+cid(c),'vw-id'));
+        link(name('Simulate this control','محاكاة تنفيذ الضابط'),'simulation/'+cid(c),'vw-id'));
       tasks.append(box);
     }
     if(!model.priorities.length)tasks.append(el('p',t('noRecords')));
@@ -563,7 +565,7 @@ const insights = (() => {
     for(const n of focus){n.classList.add('vw-updated');const until=Date.now()+3000;n.dataset.changed=until;
       setTimeout(()=>{if(n.dataset.changed===String(until))n.classList.remove('vw-updated')},3000)}
     const first=changes[0], target=first.kind==='removed'?link(t('liveChanges'),'control','vw-id'):record(first.type,first.id,name('View','عرض'));
-    toast.replaceChildren(el('b',name('Sheet updated','تغيير في الشيت')+(changes.length>1?' (+'+(changes.length-1)+')':'')),el('p',describe(first)),target);
+    toast.replaceChildren(el('b',name('Data updated','تحديث البيانات')+(changes.length>1?' (+'+(changes.length-1)+')':'')),el('p',describe(first)),target);
     toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{toast.hidden=true},3000);
   }
   const extra=['management','alerts','simulation'];
